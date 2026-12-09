@@ -22,6 +22,7 @@ def convert(base,c,role,out):
     src=base/c['file'];w=load_workbook(src,read_only=True,data_only=False)
     dims=p.F if role=='fact' else p.K
     measures=['units']+(['gaming_units'] if role=='gaming' else [])
+    if role=="fact" and "company" in c["columns"]:dims=(*dims,"company")
     fields=list(dims)+measures
     cols=c['columns']; groups={};trace=[]
     if not c.get('leaf_only_confirmed') or not c.get('release'):raise ValueError(f'{role}: confirm release and leaf-only scope in mapping')

@@ -12,6 +12,20 @@ K = P + ("brand", "product_brand", "cpu_vendor", "cpu_brand")
 F = K + ("form_factor",)
 SEGMENTS = ("Consumer", "SMB", "REL")
 TOL = 1e-4
+OWN=json.loads((Path(__file__).resolve().parents[1]/"config/ownership.json").read_text())
+def norm(v):
+    return " ".join((v or "").split()).casefold()
+BRANDS={norm(b):g for g,bs in OWN["product_brand"].items() for b in bs}
+EXCLUDED={norm(v) for v in OWN["excluded_vendors"]}
+def ownership(r):
+    company,vendor,brand=map(norm,(r.get("company"),r["vendor"],r["product_brand"]))
+    if company and company!="lenovo":
+        return "Outside Lenovo",0,0
+    group="Acquired" if vendor in EXCLUDED else BRANDS.get(brand,"Review")
+    if not company:
+        return "Unverified: "+group,None,None
+    return group,r["units"],r["units"] if group=="BU" else 0
+
 
 def near(a, b):
     return abs(a-b) <= TOL
@@ -34,7 +48,8 @@ def load(path, cols, has_gaming=False):
             if any(not (row.get(c) or "").strip() for c in fields):
                 raise ValueError(f"{path}:{i}: required field missing")
             r = {c: row[c].strip() for c in fields}
-            k = key(r, cols)
+            if cols==F:r["company"]=(row.get("company") or "").strip()
+            k = key(r, cols)+(r.get("company",""),)
             if k in found or r["source_ref"] in refs:
                 raise ValueError(f"{path}:{i}: duplicate grain or source_ref: {k}")
             found.add(k); refs.add(r["source_ref"])
@@ -149,11 +164,17 @@ def write(fact,gaming,output,manifest,end=None):
     ph=("source_ref","method","coefficient","numerator","denominator","match_key","parameter_refs","gaming","non_gaming","unclassified")
     def emit(rows, name, full=False):
         wb=Workbook(); wb.remove(wb.active)
-        sheet(wb,"Manifest",["Key","Value"],[*manifest,("Scope",name),("Base units",total(rows)),("Allocation policy","Unverified source coverage is unclassified")])
-        sheet(wb,"Fact",[*F,"source_ref","units"],(key(r,(*F,"source_ref","units")) for r in rows))
+        sheet(wb,"Manifest",["Key","Value"],[*manifest,("Ownership rules",OWN["version"]),("Scope",name),("Base units",total(rows)),("Allocation policy","Unverified source coverage is unclassified")])
+        sheet(wb,"Fact",[*F,"company","source_ref","units"],((*key(r,F),r.get("company",""),r["source_ref"],r["units"]) for r in rows))
         sheet(wb,"Coefficients",ph,(key(a[r["source_ref"]],ph) for r in rows))
-        sheet(wb,"Analysis",[*F,"source_ref","units","method","coefficient","gaming","non_gaming","unclassified"],
-              ((*key(r,(*F,"source_ref","units")),*key(a[r["source_ref"]],("method","coefficient","gaming","non_gaming","unclassified"))) for r in rows))
+        sheet(wb,"Analysis",[*F,"company","ownership","lenovo_group_units","bu_units","source_ref","units","method","coefficient","gaming","non_gaming","unclassified"],
+              ((*key(r,F),r.get("company",""),*ownership(r),r["source_ref"],r["units"],*key(a[r["source_ref"]],("method","coefficient","gaming","non_gaming","unclassified"))) for r in rows))
+        summary=defaultdict(float)
+        for r in rows:
+            bucket=ownership(r)[0]
+            summary[(*key(r,("quarter","segment","geo","form_factor")),bucket,r["vendor"],r["product_brand"])]+=r["units"]
+        sheet(wb,"Ownership",["quarter","segment","geo","form_factor","ownership","vendor","product_brand","units"],
+              ((*k,v) for k,v in sorted(summary.items())))
         pkeys=set(group(rows,P))
         sheet(wb,"Checks",[*P,"fact_units","gaming_source_units","gaming_target","coverage"],(r for r in checks if full or tuple(r[:len(P)]) in pkeys))
         sheet(wb,"Exceptions",[*P,"issue","fact_units","gaming_source_units"],(r for r in issues if full or tuple(r[:len(P)]) in pkeys))

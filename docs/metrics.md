@@ -13,3 +13,13 @@
 | GEO | ROW=NA+EMEA+Rest of APJ+LA；保留原始 GEO。IDC Rest of APJ 与内部 AP 不默认是同一地理口径。PRC 单列；REL 可加 XC candidate / 非候选。 |
 | XC | PRC 内 Processor Vendor=Others 仅是候选 proxy，不能标成经认证的 XC。PC Vendor Others 是另一个维度，不等于白牌。海外不拆 XC。 |
 | Named vs Peer | Named rival 排除 Lenovo 和 IDC PC Vendor Others；Peer=HP/Dell/Acer/ASUS，是 Named 的子集。不能用全价位具名分母对比同价位四家小计后直接归因。 |
+
+## Lenovo 集团与 BU 归属（2026-12-09）
+
+按 [白名单](../config/ownership.json) 执行。先用 **Company = Lenovo** 确定集团范围。其下 Vendor 为 NEC、Medion、Fujitsu 的全部产品归 Acquired，排除出 BU，包括 Mate、LaVie、Esprimo 等。其余按 **Product Brand** 判断，不用 Brand、机型前缀或 CPU 猜归属。忽略大小写和多余空格，完整匹配。
+
+- BU 仅含 ThinkCentre、IdeaCentre、QiTian、Lenovo、Lenovo V Series、YangTian、ThinkStation、Tianyi、ThinkCentre Neo。Product Brand 等于 Lenovo 只是其中一个系列。
+- HuiTian、KaiTian、RuiTian 归 XC；GeekPro 归 Gaming；Lecoo 归 Other entity。其余如 Erazer、JuFeng 归 Review，暂不计 BU。新品牌先核实再修改白名单。
+- 集团量 = BU + XC + Gaming + Other entity + Acquired + Review。Ownership 页逐季核对。Analysis 的 lenovo_group_units 和 bu_units 是两个可选分子，不能相加。缺 Company 时留空，Unverified 仅作提示，不发布该范围份额。
+- 报告明确标 Lenovo Group 或 Our BU。BU 市占 = BU 台数 / 同范围全市场 units。只筛 Company=Lenovo 的表仅能算集团内构成。对比两期须使用同一版归属。禁止先删非 BU 行再算 TAM。
+- 归属与市场属性分列。品牌 XC 不等同于全市场 Processor Vendor=Others 代理，二者不可相加。GeekPro 在业务归属上全部是 Gaming，不进入 BU Non-gaming。原始 Gaming 系数列保留供核对；若与已知品牌冲突，不直接把估算当成真实产品，需重新约束分配后才能发布修正市场拆分。

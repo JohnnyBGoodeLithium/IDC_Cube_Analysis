@@ -1,0 +1,10 @@
+{
+  "version": "2026-12-09",
+  "product_brand": {
+    "BU": ["ThinkCentre", "IdeaCentre", "QiTian", "Lenovo", "Lenovo V Series", "YangTian", "ThinkStation", "Tianyi", "ThinkCentre Neo"],
+    "XC": ["HuiTian", "KaiTian", "RuiTian"],
+    "Gaming": ["GeekPro"],
+    "Other entity": ["Lecoo"]
+  },
+  "excluded_vendors": ["NEC", "Medion", "Fujitsu"]
+}

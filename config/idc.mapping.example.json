@@ -12,6 +12,7 @@
       "segment": "segment",
       "geo": "geo",
       "pb": "pb",
+      "company": "Company",
       "vendor": "vendor",
       "brand": "brand",
       "product_brand": "product_brand",

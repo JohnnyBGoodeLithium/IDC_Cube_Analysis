@@ -14,7 +14,7 @@ def demo(base):
         for q in sum(windows(cfg['end']),[]):
             v=[q,'Consumer','North America','Native A','Demo OEM','Brand','Line','Processor','Series']
             if role=='fact':
-                s.append(v+['Tower DT',60]);s.append(v+['Small DT',40])
+                v.insert(4,'Demo Company');s.append(v+['Tower DT',60]);s.append(v+['Small DT',40])
             else:s.append(v+[100,30])
         w.save(base/c['file'])
     path=base/'mapping.json';path.write_text(json.dumps(cfg,indent=2))

@@ -87,3 +87,7 @@ inspect 只预览每张表前八行、前 25 列。把文件放在 mapping.json 
 ## 8. 可直接交给其他 AI 的指令
 
 > 先读 AGENTS.md、docs/start.md 和对应 SKILL.md。先只读盘点文件，列出每个 sheet、发布版、时间、粒度、过滤条件、控制量、原生字段→标准字段和值映射。逐项说明两张表缺哪些共同维度。遇到歧义先列问题，不猜、不覆写。按已确认映射在本地生成平铺表和行号桥表，保存转换脚本或 Power Query 步骤。执行导入，交付 mapping、四本 Excel、对账差异、未知/回退台数与一条完整追溯示例。无执行权限时只给可复跑操作并明确未运行。只用已核数字写结论，估算标明假设。
+
+## 9. 按 BU 看 Lenovo
+
+旧映射在 fact.columns 补上 `"company": "Company"`，将 vendor 指向 Vendor、product_brand 指向 Product Brand。Company 若只是透视筛选器，应展开为列；仅在确认整份导出限定同一公司后才可补常量，并保留筛选证据。Gaming 表无需加 Company。保留全市场行。打开 Ownership 核对 Review，再在 Analysis 透视 units、lenovo_group_units、bu_units。[品牌归属和分母](metrics.md#lenovo-集团与-bu-归属2026-12-09)。老数据缺 Company 仍可计算 TAM，但归属未核实。
