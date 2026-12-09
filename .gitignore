@@ -1,0 +1,20 @@
+/raw/
+/work/
+/out/
+/private/
+/.venv/
+__pycache__/
+*.pyc
+
+# Keep inputs and exports out of Git. Generate synthetic examples locally.
+*.csv
+*.tsv
+*.xlsx
+*.xlsm
+*.xlsb
+*.xls
+*.pptx
+*.parquet
+*.zip
+*.tar.gz
+.env

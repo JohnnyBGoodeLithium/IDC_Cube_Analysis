@@ -1,0 +1,8 @@
+{
+ "version":"0.1.0","canvas":{"width":1280,"height":720,"aspect":"16:9","margin":44},
+ "font":{"family":"Arial","title_px":36,"subtitle_px":16,"section_px":20,"table_px":14,"note_px":12},
+ "color":{"background":"#FFFFFF","headline":"#263654","muted":"#53647A","rule":"#E3E9F1","row_alt":"#F3F6FA","accent":"#C82029","alert_fill":"#FFF1EB","market":"#376A9E","lenovo":"#C82029","forecast_lightening":0.42},
+ "series":{"08IRR9":"#E8BFAE","08IRH9":"#A9D4C6","08AKP10":"#CFC0E2","08IAS10":"#A8C5E4"},
+ "layout":{"title_y":48,"subtitle_y":106,"exhibit_y":160,"table_y":430,"callout_y":600,"source_y":673},
+ "rules":["Red means Lenovo in brand exhibits; reserve red-tint warning callouts for annotated risk and label them.","Use common axes for GEO small multiples. Solid actual; dashed or pale forecast. Add units and window.","Use editable text/table/chart objects. No rasterized exact numbers.","Part-to-whole uses stacked bars; market vs Lenovo growth uses horizontal dumbbells. Use ascending PB in tables, expensive-first in cube and heatmap rows."]
+}

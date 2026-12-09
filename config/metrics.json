@@ -1,0 +1,9 @@
+{
+  "version": "0.1.0",
+  "idc_2026q3": {"latest_4q":["2025Q4","2026Q1","2026Q2","2026Q3"],"prior_4q":["2024Q4","2025Q1","2025Q2","2025Q3"]},
+  "internal_fixture": {"earlier_4q":["FY24/25 Q4","FY25/26 Q1","FY25/26 Q2","FY25/26 Q3"],"latest_4q":["FY25/26 Q3","FY25/26 Q4","FY26/27 Q1","FY26/27 Q2"],"forecast":["FY26/27 Q3"],"comparison":"overlapping_rolling_4q"},
+  "price_band_mainstream_review": {"currency":"USD","basis":"source price band; common cut only when native bins align","bands":[[0,500,"<500"],[500,1200,"500–1,199"],[1200,null,"1200+"]]},
+  "xc_candidate": {"scope":"PRC only","trigger":"Processor Vendor == Others","label":"candidate proxy; not certified XC"},
+  "segments": {"Consumer":["Consumer"],"SMB":["Small Office","Small Business","Medium Business"],"REL":["Large","Very Large","Education","Government"]},
+  "row_geos":["NA","EMEA","Rest of APJ","LA"]
+}
