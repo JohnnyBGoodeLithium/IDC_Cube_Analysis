@@ -1,0 +1,66 @@
+{
+  "end": "2026Q3",
+  "fact": {
+    "file": "fact.xlsx",
+    "sheet": "Detail",
+    "header": 1,
+    "release": "",
+    "leaf_only_confirmed": false,
+    "control_units": null,
+    "columns": {
+      "quarter": "quarter",
+      "segment": "segment",
+      "geo": "geo",
+      "pb": "pb",
+      "vendor": "vendor",
+      "brand": "brand",
+      "product_brand": "product_brand",
+      "cpu_vendor": "cpu_vendor",
+      "cpu_brand": "cpu_brand",
+      "form_factor": "form_factor",
+      "units": "units"
+    },
+    "aliases": {
+      "geo": {
+        "North America": "NA",
+        "Latin America": "LA"
+      },
+      "form_factor": {
+        "SFF": "Small DT",
+        "TWR": "Tower DT"
+      }
+    }
+  },
+  "gaming": {
+    "file": "gaming.xlsx",
+    "sheet": "Detail",
+    "header": 1,
+    "release": "",
+    "leaf_only_confirmed": false,
+    "control_units": null,
+    "control_gaming_units": null,
+    "columns": {
+      "quarter": "quarter",
+      "segment": "segment",
+      "geo": "geo",
+      "pb": "pb",
+      "vendor": "vendor",
+      "brand": "brand",
+      "product_brand": "product_brand",
+      "cpu_vendor": "cpu_vendor",
+      "cpu_brand": "cpu_brand",
+      "units": "units",
+      "gaming_units": "gaming_units"
+    },
+    "aliases": {
+      "geo": {
+        "North America": "NA",
+        "Latin America": "LA"
+      },
+      "form_factor": {
+        "SFF": "Small DT",
+        "TWR": "Tower DT"
+      }
+    }
+  }
+}

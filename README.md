@@ -1,6 +1,9 @@
-# TDT Analytics Playbook / 0.1.0
+# IDC Cube Analysis｜操作入口
 
-一套可放入私有 Git 仓库、也能交给任何模型阅读的规则和最小可运行参考项目。分析单位是**事实表**；审计用 Excel 是交付视图。保存规则、映射、代码和合成示例；供应商原始文件和内部实际输出保存在获准访问的位置。
+**第一次请从[完整上手手册](docs/start.md)开始。** 先运行合成 Excel 示例，再按实际表头配置。平铺明细可本地跑，不需要 AI；透视和异构文件先由人或 AI 整理。运行结束仍需核对覆盖率。
+
+- [Excel 字段映射模板](config/idc.mapping.example.json) · [内部出货、零售和地区拆分](docs/other.md) · [CSV 契约](docs/schema.md)
+- 下面的 demo 展示合成 PPT；pipeline 是旧 CSV 入口。真实 Excel 优先用手册中的 import_idc。
 
 ## 从哪里开始
 
@@ -19,7 +22,7 @@ python src/internal.py "/approved/path/internal_export.xlsx" "/approved/output/i
 python src/pipeline.py /approved/path/fact.csv /approved/path/gaming.csv /approved/output
 ```
 
-demo 只生成合成数据：总底表、Consumer / SMB / REL 三本明细 Excel、以及可编辑英文 PPT 模板。internal 命令针对本次可验证的内部 Export 表结构；使用其他版本先做映射。pipeline 接受规范化 IDC CSV；正版原表导出和透视缓存解析需要源版本映射后再接入。
+demo 只生成合成数据：总底表、Consumer / SMB / REL 三本明细 Excel、以及可编辑英文 PPT 模板。internal 命令针对本次可验证的内部 Export 表结构；使用其他版本先做映射。pipeline 接受规范化 IDC CSV；非平铺原表导出和透视缓存解析需要源版本映射后再接入。
 
 ## 完成度
 

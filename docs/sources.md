@@ -16,7 +16,7 @@
 ## IDC Gaming 配对的可执行规则
 
 1. A 是 IDC FF 市场主表；B 在原始 Gaming 文件内将 gaming/native total 按共有键汇总。把重复源组合键当审计问题；同一共有键允许 A 有不同 FF。
-2. 优先细键：季度、segment、GEO、原生 PB、Vendor、Brand、Product Brand、Processor Vendor、Processor Brand。Gaming 无 FF 时，若 A/B 组原始总量一致，按组 Gaming/Total 分到该组各 FF，标签为 matched allocation。即使配平也不是 SKU 级证实。
+2. 先核父组总量，父组不平则整组未分类。通过后优先细键：季度、segment、GEO、原生 PB、Vendor、Brand、Product Brand、Processor Vendor、Processor Brand。Gaming 无 FF 时，若 A/B 组原始总量一致，按组 Gaming/Total 分到该组各 FF，标签为 matched allocation。即使配平也不是 SKU 级证实。
 3. 剩余可尝试 fallback：季度、segment、GEO、原生 PB、Vendor。只有父组总量也配平，且残余 Gaming 在 [0,未分配 A] 时，才把残余比例用在尚未分配的 A 行。
 4. 其余保持 unclassified；不把缺 Gaming 标成 Non-gaming，不填 0 系数作伪确定值。匹配误差只允许预设绝对精度；接近不代表维度相同。
 5. 每行 x：gaming=x×g、non_gaming=x×(1−g)，或 unclassified=x。每个源键/父层和整表验守恒。对账另列 observed、matched allocation、fallback、unclassified 和 Gaming-only keys。

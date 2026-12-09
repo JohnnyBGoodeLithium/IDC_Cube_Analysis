@@ -71,7 +71,7 @@ def allocate(fact, gaming):
             pending=[]
             for kk in dict.fromkeys(key(r,K) for r in aa):
                 rows=ak[kk]; b=bk.get(kk); a=total(rows)
-                if b and a and near(a,b["units"]):
+                if b and b["units"] and a and near(a,b["units"]):
                     g=b["gaming_units"]/b["units"]
                     known += a*g
                     params.extend(make(r,"matched_allocation",g,b["gaming_units"],b["units"],kk,[b["source_ref"]]) for r in rows)
@@ -126,7 +126,13 @@ def sheet(wb,title,head,rows):
     for i,c in enumerate(s[1],1):
         s.column_dimensions[get_column_letter(i)].width=max(13,min(42,len(str(c.value))+5))
 
-def windows():
+def windows(end=None):
+    if end:
+        import re
+        if not re.fullmatch(r"[0-9]{4}Q[1-4]",end): raise ValueError("Expected YYYYQn")
+        last=int(end[:4])*4+int(end[-1])-1
+        qs=[f"{i//4}Q{i%4+1}" for i in range(last-7,last+1)]
+        return qs[:4],qs[4:]
     cfg=json.loads((Path(__file__).parents[1]/"config/metrics.json").read_text())["idc_2026q3"]
     a,b=cfg["prior_4q"],cfg["latest_4q"]
     def num(q):
@@ -138,7 +144,7 @@ def windows():
         raise ValueError("IDC latest and prior 4Q must be eight consecutive quarters")
     return a,b
 
-def write(fact,gaming,output,manifest):
+def write(fact,gaming,output,manifest,end=None):
     a,checks,issues=allocate(fact,gaming); output=Path(output); output.mkdir(parents=True,exist_ok=True)
     ph=("source_ref","method","coefficient","numerator","denominator","match_key","parameter_refs","gaming","non_gaming","unclassified")
     def emit(rows, name, full=False):
@@ -146,6 +152,8 @@ def write(fact,gaming,output,manifest):
         sheet(wb,"Manifest",["Key","Value"],[*manifest,("Scope",name),("Base units",total(rows)),("Allocation policy","Unverified source coverage is unclassified")])
         sheet(wb,"Fact",[*F,"source_ref","units"],(key(r,(*F,"source_ref","units")) for r in rows))
         sheet(wb,"Coefficients",ph,(key(a[r["source_ref"]],ph) for r in rows))
+        sheet(wb,"Analysis",[*F,"source_ref","units","method","coefficient","gaming","non_gaming","unclassified"],
+              ((*key(r,(*F,"source_ref","units")),*key(a[r["source_ref"]],("method","coefficient","gaming","non_gaming","unclassified"))) for r in rows))
         pkeys=set(group(rows,P))
         sheet(wb,"Checks",[*P,"fact_units","gaming_source_units","gaming_target","coverage"],(r for r in checks if full or tuple(r[:len(P)]) in pkeys))
         sheet(wb,"Exceptions",[*P,"issue","fact_units","gaming_source_units"],(r for r in issues if full or tuple(r[:len(P)]) in pkeys))
@@ -156,7 +164,7 @@ def write(fact,gaming,output,manifest):
             vals=[total(aa,c) for c in ("gaming","non_gaming","unclassified")]
             ms.append(["IDC:"+"|".join(g),*g,total(rr),*vals])
         sheet(wb,"Metrics",["metric_id",*gh,"all_units","gaming_units","non_gaming_units","unclassified_units"],ms)
-        earlier,latest=windows()
+        earlier,latest=windows(end)
         qs=earlier+latest
         roll=[]
         slice_cols=("segment","geo","form_factor","pb")
